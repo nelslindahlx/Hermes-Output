@@ -79,9 +79,12 @@ extractor against a labeled gold set (current SVO baseline **F1 0.857**).
 
 ## Installation
 
+Core install is pure-Python and dependency-light:
+
 ```bash
-pip install knowledge-graph-pkg
+pip install -e .
 ```
+
 
 ## Quick Start
 
@@ -393,8 +396,14 @@ across model lineages, rate reliability by cross-model agreement, and emit
 training-ready shards — all Ollama-first and dependency-light.
 
 ```bash
-pip install -e ".[model-reduce]"      # ollama + pydantic (probing)
-pip install -e ".[model-reduce,graph]"  # + kuzu (graph store)
+pip install -e ".[model-reduce]"       # Ollama-backed probing
+pip install -e ".[model-reduce,graph]" # + Kùzu graph store
+```
+
+Core package install never needs Ollama:
+
+```bash
+pip install -e .
 ```
 
 Pipeline:
