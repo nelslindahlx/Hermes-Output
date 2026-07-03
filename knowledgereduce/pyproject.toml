@@ -54,8 +54,10 @@ Repository = "https://github.com/nelslindahlx/Hermes-Output"
 [project.scripts]
 knowledgereduce = "knowledge_graph_pkg.cli:main"
 
-[tool.setuptools]
-packages = ["knowledge_graph_pkg"]
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["knowledge_graph_pkg*"]
+exclude = ["data*", "docs*", "examples*", "scripts*", "tests*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
