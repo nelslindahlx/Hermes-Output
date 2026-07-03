@@ -1,6 +1,5 @@
 # KnowledgeReduce
 
-![CI](https://github.com/nelslindahlx/Hermes-Output/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
