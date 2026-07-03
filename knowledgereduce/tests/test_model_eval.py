@@ -147,13 +147,25 @@ def test_gates_fail_on_high_hallucination():
 
 # ---------- live embedder calibration (skipped without embed model) ----------
 
-def _embed_available():
+def _ollama_importable():
     try:
-        import urllib.request, json as _j
-        with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=2) as r:
-            return any("embed" in m["name"].lower() for m in _j.load(r).get("models", []))
+        import ollama  # noqa: F401
+        return True
     except Exception:
         return False
+
+
+def _ollama_up():
+    try:
+        import urllib.request
+        urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=2)
+        return True
+    except Exception:
+        return False
+
+
+def _embed_available():
+    return _ollama_importable() and _ollama_up()
 
 
 @pytest.mark.skipif(not _embed_available(), reason="No Ollama embedding model")

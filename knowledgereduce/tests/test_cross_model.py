@@ -148,6 +148,14 @@ def test_verify_report_counts_models_list():
 
 # ---------- live test (skipped unless Ollama is up) ----------
 
+def _ollama_importable():
+    try:
+        import ollama  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
 def _ollama_up():
     try:
         import urllib.request
@@ -157,7 +165,7 @@ def _ollama_up():
         return False
 
 
-@pytest.mark.skipif(not _ollama_up(), reason="Ollama server not available")
+@pytest.mark.skipif(not (_ollama_importable() and _ollama_up()), reason="Ollama package/server not available")
 def test_live_cross_model_smoke():
     v = CrossModelVerifier.from_ollama(["qwen2.5:7b"])
     report = v.probe_domain("biochemistry", entities=["Mitochondria"],

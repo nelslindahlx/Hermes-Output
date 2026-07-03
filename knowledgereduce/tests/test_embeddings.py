@@ -47,14 +47,25 @@ def test_embedding_cache_memoizes():
 
 # ---------- live test (skipped unless Ollama + embed model present) ----------
 
-def _embed_model_available():
+def _ollama_up():
     try:
-        import urllib.request, json
-        with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=2) as r:
-            tags = json.load(r)
-        return any("embed" in m["name"].lower() for m in tags.get("models", []))
+        import urllib.request
+        urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=2)
+        return True
     except Exception:
         return False
+
+
+def _ollama_importable():
+    try:
+        import ollama  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+def _embed_model_available():
+    return _ollama_importable() and _ollama_up()
 
 
 @pytest.mark.skipif(not _embed_model_available(),
